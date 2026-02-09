@@ -59,4 +59,20 @@ function playRound(computerChoice, playerChoice) {
   }
 }
 
+function playGame(){
+  let turn = 0;
+  while(turn != 5){
+    playRound();
+    turn++;
+  }
+  if(humanScore > computerScore){
+    console.log("Player Beats Computer. Hurray You Win.")
+  }
+  else{
+    console.log("Computer Wins. Better Luck Next time")
+  }
+}
+
+playGame();
+
 
