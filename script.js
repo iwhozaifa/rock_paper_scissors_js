@@ -17,62 +17,60 @@ function getPlayerChoice() {
 let humanScore = 0;
 let computerScore = 0;
 
-function playRound(computerChoice, playerChoice) {
-  computerChoice = getComputerChoice();
-  playerChoice = getPlayerChoice();
+function playGame() {
+  function playRound(computerChoice, playerChoice) {
+    computerChoice = getComputerChoice();
+    playerChoice = getPlayerChoice();
 
-  if (computerChoice === "rock" && playerChoice === "paper") {
-    console.log("Paper Beats Rock Player Wins. Plus 1 to player");
-    humanScore++;
-    return;
-  } else if (computerChoice === "rock" && playerChoice === "scissors") {
-    console.log("Rock Beats Scissors Computer Wins. Plus 1 to Computer.");
-    computerScore++;
-    return;
-  } else if (computerChoice === "rock" && playerChoice === "rock") {
-    console.log("Rock and Rock is a Draw. No points increased");
-    return;
-  } else if (computerChoice === "paper" && playerChoice === "rock") {
-    console.log("Paper beats rock. Computer Wins. Plus 1 to Computer");
-    computerScore++;
-    return;
-  } else if (computerChoice === "paper" && playerChoice === "scissors") {
-    console.log("Scissors beats paper. Player Wins. Plus 1 to Player");
-    humanScore++;
-    return;
-  } else if (computerChoice === "paper" && playerChoice === "paper") {
-    console.log("Paper and paper is Draw. No Points increased");
-    return;
-  } else if (computerChoice === "scissors" && playerChoice === "paper") {
-    console.log("Scissors beat paper. Computer Wins. Plus 1 to Computer");
-    computerScore++
-    return;
+    if (computerChoice === "rock" && playerChoice === "paper") {
+      console.log("Paper Beats Rock Player Wins. Plus 1 to player");
+      humanScore++;
+      return;
+    } else if (computerChoice === "rock" && playerChoice === "scissors") {
+      console.log("Rock Beats Scissors Computer Wins. Plus 1 to Computer.");
+      computerScore++;
+      return;
+    } else if (computerChoice === "rock" && playerChoice === "rock") {
+      console.log("Rock and Rock is a Draw. No points increased");
+      return;
+    } else if (computerChoice === "paper" && playerChoice === "rock") {
+      console.log("Paper beats rock. Computer Wins. Plus 1 to Computer");
+      computerScore++;
+      return;
+    } else if (computerChoice === "paper" && playerChoice === "scissors") {
+      console.log("Scissors beats paper. Player Wins. Plus 1 to Player");
+      humanScore++;
+      return;
+    } else if (computerChoice === "paper" && playerChoice === "paper") {
+      console.log("Paper and paper is Draw. No Points increased");
+      return;
+    } else if (computerChoice === "scissors" && playerChoice === "paper") {
+      console.log("Scissors beat paper. Computer Wins. Plus 1 to Computer");
+      computerScore++;
+      return;
+    } else if (computerChoice === "scissors" && playerChoice === "rock") {
+      console.log("Rock beats scissors. Player Wins. Plus 1 to Player.");
+      humanScore++;
+      return;
+    } else if (computerChoice === "scissors" && playerChoice === "scissors") {
+      console.log("Scissors and Scissors is Draw. No Points increased");
+      return;
+    }
   }
-  else if (computerChoice === "scissors" && playerChoice === "rock") {
-    console.log("Rock beats scissors. Player Wins. Plus 1 to Player.")
-    humanScore++
-    return;
-  }
-  else if (computerChoice === "scissors" && playerChoice === "scissors") {
-    console.log("Scissors and Scissors is Draw. No Points increased")
-    return
-  }
-}
-
-function playGame(){
   let turn = 0;
-  while(turn != 5){
+  while (turn != 5) {
     playRound();
     turn++;
   }
-  if(humanScore > computerScore){
-    console.log("Player Beats Computer. Hurray You Win.")
-  }
-  else{
-    console.log("Computer Wins. Better Luck Next time")
+  if (humanScore > computerScore) {
+    console.log("Player Beats Computer. Hurray You Win.");
+    console.log("Player Points: ", humanScore);
+    console.log("Computer Points: ", computerScore);
+  } else {
+    console.log("Computer Wins. Better Luck Next time");
+    console.log("Player Points: ", humanScore);
+    console.log("Computer Points: ", computerScore);
   }
 }
 
 playGame();
-
-
