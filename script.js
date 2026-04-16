@@ -7,11 +7,35 @@ function getComputerChoice() {
 }
 
 function getPlayerChoice() {
-  let choice = parseInt(prompt("Pick one 1.Rock 2.Paper 3.Scissors"));
+  let choice = document.querySelector(#container)
+
+  choice.addEventListener('click', (event) =>
+  let target = event.target;
+    switch (target.id) {
+      case 1:
+        choice = 1
+        break;
+      case 2:
+          choice = 2
+          break;
+      case 3:
+          choice = 3;
+          break;
+    }
+  );
 
   if (choice === 1) return "rock";
   else if (choice === 2) return "paper";
   else return "scissors";
+}
+
+function printPlayerChoice(choice = getPlayerChoice()){
+  const container = document.querySelector(#container)
+  const promt = document.createElement("p")
+
+  promt.textContent = `The Player Choose : ${choice}`
+
+  container.appendChild(promt)
 }
 
 let humanScore = 0;
