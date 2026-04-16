@@ -3,47 +3,53 @@ let humanScore = 0
 let computerScore = 0 
 
 function playerButton(){
-const container = document.querySelector(".container")
-container.addEventListener('click', (event)=> {
+  let playerChoice = ""
+  const container = document.querySelector(".container")
+  container.addEventListener('click', (event)=> {
+  
     let target = event.target;
     switch (target.id) {
       case "Rock":
-        choice = 1
+        playerChoice = "rock"
         break;
       case "Paper":
-          choice = 2
+          playerChoice = "paper"
           break;
       case "scissor":
-          choice = 3;
+          playerChoice = "scissors"
           break;
     }      
-    printPlayerChoice(choice);
-    printComputerChoice()
+    let computerChoice = getComputerChoice()
+
+    playGame(playerChoice, computerChoice)
 });
 }
 
-
-function printPlayerChoice(choice){
-  let text = ''
-    if (choice === 1) text = 'rock'
-    else if (choice === 2) text = 'paper'
-    else text = 'scissors' 
+function printChoices(player,computer){
   const container = document.querySelector(".container")
-  const promt = document.createElement("p")
+  const oldMsg = document.querySelectorAll(".game-msg")
 
-  promt.textContent = `The Player Chose : ${text}`
+  oldMsg.forEach(msg => msg.remove());
+
+
+  const promt = document.createElement("p")
+  promt.classList.add("game-msg")
+  promt.textContent = `Player: ${player} | Computer: ${computer} `
 
   container.appendChild(promt)
+
 }
 
-function printComputerChoice(){
-  const text = getComputerChoice();
+function printScore(){
+  const source = document.getElementById(".container")
+  const human = document.getElementById(".human") 
+
+  human.textContent = `Player : ${humanScore} | Computer: ${computerScore}`
+
+  source.appendChild(human) 
   
-  const container = document.querySelector(".container")
-  const body = document.createElement("p")
-  body.textContent = `The Computer Chose: ${text}`
-  container.appendChild(body)
 }
+
 
 function getComputerChoice() {
   let x = Math.floor(Math.random() * 10);
@@ -54,6 +60,37 @@ function getComputerChoice() {
 }
 
 
+function playGame(playerChoice, computerChoice) {
+
+    printChoices(playerChoice, computerChoice);
+
+    const container = document.querySelector(".container")
+    const res = document.getElementById("result")
+
+    if (computerChoice === playerChoice) {
+      res.textContent = "Draw. No Points increased."
+    }
+    else if (computerChoice === "rock" && playerChoice === "paper") {
+      res.textContent="Paper Beats Rock Player Wins. Plus 1 to player"
+      humanScore++;
+    } else if (computerChoice === "rock" && playerChoice === "scissors") {
+      res.textContent="Rock Beats Scissors Computer Wins. Plus 1 to Computer.";
+      computerScore++;
+    } 
+     else if (computerChoice === "paper" && playerChoice === "rock") {
+      res.textContent="Paper beats rock. Computer Wins. Plus 1 to Computer";
+      computerScore++;
+    } else if (computerChoice === "paper" && playerChoice === "scissors") {
+      res.textContent="Scissors beats paper. Player Wins. Plus 1 to Player";
+      humanScore++;
+    } else if (computerChoice === "scissors" && playerChoice === "paper") {
+      res.textContent="Scissors beat paper. Computer Wins. Plus 1 to Computer";
+      computerScore++;
+    } else if (computerChoice === "scissors" && playerChoice === "rock") {
+      res.textContent="Rock beats scissors. Player Wins. Plus 1 to Player.";
+      humanScore++;
+    }
+  
+    }
 
 playerButton()
-// printComputerChoice()
