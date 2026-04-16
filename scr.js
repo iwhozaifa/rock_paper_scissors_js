@@ -41,12 +41,16 @@ function printChoices(player,computer){
 }
 
 function printScore(){
-  const source = document.getElementById(".container")
-  const human = document.getElementById(".human") 
+  const source = document.querySelector(".container")
+  
+  const oldMsg = document.querySelectorAll(".score-msg")
 
-  human.textContent = `Player : ${humanScore} | Computer: ${computerScore}`
+  oldMsg.forEach(msg => msg.remove());
+  const res = document.createElement("p")
+  res.classList.add("score-msg")
+  res.textContent = `Player : ${humanScore} | Computer: ${computerScore}`
 
-  source.appendChild(human) 
+  source.appendChild(res) 
   
 }
 
@@ -90,7 +94,7 @@ function playGame(playerChoice, computerChoice) {
       res.textContent="Rock beats scissors. Player Wins. Plus 1 to Player.";
       humanScore++;
     }
-  
+     printScore()  
     }
 
 playerButton()

@@ -47,37 +47,37 @@ function playGame() {
     playerChoice = getPlayerChoice();
 
     if (computerChoice === "rock" && playerChoice === "paper") {
-      console.log("Paper Beats Rock Player Wins. Plus 1 to player");
+      res.textContent=("Paper Beats Rock Player Wins. Plus 1 to player");
       humanScore++;
       return;
     } else if (computerChoice === "rock" && playerChoice === "scissors") {
-      console.log("Rock Beats Scissors Computer Wins. Plus 1 to Computer.");
+      res.textContent=("Rock Beats Scissors Computer Wins. Plus 1 to Computer.");
       computerScore++;
       return;
     } else if (computerChoice === "rock" && playerChoice === "rock") {
-      console.log("Rock and Rock is a Draw. No points increased");
+      res.textContent=("Rock and Rock is a Draw. No points increased");
       return;
     } else if (computerChoice === "paper" && playerChoice === "rock") {
-      console.log("Paper beats rock. Computer Wins. Plus 1 to Computer");
+      res.textContent=("Paper beats rock. Computer Wins. Plus 1 to Computer");
       computerScore++;
       return;
     } else if (computerChoice === "paper" && playerChoice === "scissors") {
-      console.log("Scissors beats paper. Player Wins. Plus 1 to Player");
+      res.textContent=("Scissors beats paper. Player Wins. Plus 1 to Player");
       humanScore++;
       return;
     } else if (computerChoice === "paper" && playerChoice === "paper") {
-      console.log("Paper and paper is Draw. No Points increased");
+      res.textContent=("Paper and paper is Draw. No Points increased");
       return;
     } else if (computerChoice === "scissors" && playerChoice === "paper") {
-      console.log("Scissors beat paper. Computer Wins. Plus 1 to Computer");
+      res.textContent=("Scissors beat paper. Computer Wins. Plus 1 to Computer");
       computerScore++;
       return;
     } else if (computerChoice === "scissors" && playerChoice === "rock") {
-      console.log("Rock beats scissors. Player Wins. Plus 1 to Player.");
+      res.textContent=("Rock beats scissors. Player Wins. Plus 1 to Player.");
       humanScore++;
       return;
     } else if (computerChoice === "scissors" && playerChoice === "scissors") {
-      console.log("Scissors and Scissors is Draw. No Points increased");
+      res.textContent=("Scissors and Scissors is Draw. No Points increased");
       return;
     }
   }
@@ -87,13 +87,13 @@ function playGame() {
     turn++;
   }
   if (humanScore > computerScore) {
-    console.log("Player Beats Computer. Hurray You Win.");
-    console.log("Player Points: ", humanScore);
-    console.log("Computer Points: ", computerScore);
+    res.textContent=("Player Beats Computer. Hurray You Win.");
+    res.textContent=("Player Points: ", humanScore);
+    res.textContent=("Computer Points: ", computerScore);
   } else {
-    console.log("Computer Wins. Better Luck Next time");
-    console.log("Player Points: ", humanScore);
-    console.log("Computer Points: ", computerScore);
+    res.textContent=("Computer Wins. Better Luck Next time");
+    res.textContent=("Player Points: ", humanScore);
+    res.textContent=("Computer Points: ", computerScore);
   }
 }
 
