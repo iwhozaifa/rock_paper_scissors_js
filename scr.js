@@ -1,4 +1,6 @@
 let  choice = 0
+let humanScore = 0 
+let computerScore = 0 
 
 function playerButton(){
 const container = document.querySelector(".container")
@@ -16,6 +18,7 @@ container.addEventListener('click', (event)=> {
           break;
     }      
     printPlayerChoice(choice);
+    printComputerChoice()
 });
 }
 
@@ -53,4 +56,4 @@ function getComputerChoice() {
 
 
 playerButton()
-printComputerChoice()
+// printComputerChoice()
